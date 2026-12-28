@@ -69,7 +69,7 @@ bash scripts/mise/cloud-agent-install.sh
 
 ## APM の導入と二重の役割
 
-ルート `apm.yml` と `.apm/skills/` は、利用側へ配布する APM パッケージの正本であり、同時にこのリポジトリで開発する対象でもある。直接書き換えない。
+ルート `apm.yml` と `.apm/skills/` は、利用側へ配布する APM パッケージの正本であり、同時にこのリポジトリで開発する対象でもある。環境構築の `apm install` では、ルート `apm.yml` と `.apm/` を書き換えない。
 
 `apm install <package>` をリポジトリルートで実行すると、解決結果がルート `apm.yml` へ書き込まれる。外部パッケージをルート `apm.yml` へ直接足してはいけない。利用側へ意図しない依存が伝播する。
 
