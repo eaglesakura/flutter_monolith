@@ -1,5 +1,9 @@
 [tools]
 flutter = "3.50.0"
+"github:microsoft/apm" = "0.40.1"
+python = "3.14.11"
+node = "26.15.1"
+"npm:markdownlint-cli2" = "0.25.0"
 
 [tasks.setup]
 description = "Setup Repository"
@@ -12,6 +16,10 @@ scripts/setup.sh
 [tasks."monolith:apm:install"]
 description = "Install APM skills for Cursor (--refresh --force)"
 run = "apm install --refresh --force --target cursor"
+
+[tasks."monolith:apm:install:env"]
+description = "Install this repo and external APM packages at user scope"
+run = "bash scripts/mise/apm-install-env.sh"
 
 [tasks."monolith:monolith:publish"]
 description = "Publish monolith to pub.dev"
